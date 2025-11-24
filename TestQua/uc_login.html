@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC Student Portal Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0073e6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #005bb5;
+        }
+        .message {
+            margin-top: 10px;
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>UC Student Portal Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <div class="message" id="message"></div>
+    </div>
+
+```
+<script>
+    // Mock user data
+    const validUser = { username: "student1", password: "password123" };
+    let attemptCount = 0;
+    const maxAttempts = 3;
+
+    function login() {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const message = document.getElementById('message');
+
+        // Empty fields check
+        if(username === "" || password === "") {
+            message.textContent = "All fields are required.";
+            return;
+        }
+
+        // Password length check
+        if(password.length < 8) {
+            message.textContent = "Password must be at least 8 characters long.";
+            return;
+        }
+
+        // Account lock check
+        if(attemptCount >= maxAttempts) {
+            message.textContent = "Your account is locked. Contact administrator.";
+            return;
+        }
+
+        // Validate credentials
+        if(username === validUser.username && password === validUser.password) {
+            message.style.color = "green";
+            message.textContent = "Login successful!";
+            attemptCount = 0; // reset counter
+        } else {
+            attemptCount++;
+            if(attemptCount >= maxAttempts) {
+                message.textContent = "Your account is locked. Contact administrator.";
+            } else {
+                message.textContent = "Invalid login credentials.";
+            }
+        }
+    }
+</script>
+```
+
+</body>
+</html>
